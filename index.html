@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorio Vehicular | Electrónica Automotriz Rojas</title>
+  <meta name="description" content="Banco de pruebas de inyectores, bomba, sensores, bobinas y tablero electrónico en Chincha Alta. Electrónica Automotriz Rojas.">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="scroll-meter" id="scrollMeter" aria-hidden="true"></div>
+    <div class="status-bar">
+      <div class="container status-inner">
+        <span><i class="dot" aria-hidden="true"></i>Banco de pruebas operativo · Lun–Sáb 8:00 AM–6:00 PM</span>
+        <span>Chincha Alta, Ica</span>
+      </div>
+    </div>
+
+    <div class="container nav-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Rojas · Laboratorio</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menú</button>
+      <nav class="site-nav" id="site-nav" aria-label="Secciones">
+        <a href="#banco">Banco</a>
+        <a href="#comparativa">Comparativa</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="btn btn-primary btn-sm cta" data-wa="Hola, quiero agendar un diagnóstico en el laboratorio vehicular." href="https://wa.me/51981135138" target="_blank" rel="noopener noreferrer">
+        Agendar diagnóstico por WhatsApp <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero hero-wrap" id="inicio">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="mark" aria-hidden="true"></span> Laboratorio vehicular · rojasgps.com</p>
+          <h1>Nuestros equipos son de última generación</h1>
+          <p class="lede">Medimos inyectores, bomba, sensores, bobinas y tablero antes de cambiar la pieza.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#banco">
+              Probar banco interactivo <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+          </div>
+          <p class="demo-note">Propuesta de diseño para validación (datos de demostración).</p>
+        </div>
+
+        <form class="symptom symptom-box reveal" id="symptom-form">
+          <fieldset>
+            <legend>¿Qué presenta el vehículo?</legend>
+            <div class="choices" id="symptom-options"></div>
+          </fieldset>
+          <div class="symptom-result" id="symptom-result" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="hero-cut" aria-hidden="true"></div>
+    </section>
+
+    <section class="section section-dark bench reveal" id="banco" aria-labelledby="banco-titulo">
+      <div class="container">
+        <div class="bench-head">
+          <div>
+            <p class="eyebrow">Simulación de taller</p>
+            <h2 id="banco-titulo">Banco de pruebas</h2>
+          </div>
+          <p class="bench-status">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="bench-status" aria-live="polite"></span>
+          </p>
+        </div>
+
+        <div class="bench-panel" id="bench-screen">
+          <div class="bench-meter">
+
+
+
+
+            <div class="range-bar" aria-label="Comparación de rango de referencia">
+            <div class="range-labels">
+              <span>Rango nominal esperado (demo)</span>
+              <span id="range-summary">62% · Revisión preventiva</span>
+            </div>
+            <div class="range-track">
+              <span class="range-band" aria-hidden="true"></span>
+              <span class="range-marker" id="range-marker" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="bench-toolbar">
+            <div class="mode-switch" role="group" aria-label="Tipo de cliente">
+              <button type="button" class="mode-btn is-active" data-mode="particular">Particular (1 unidad)</button>
+              <button type="button" class="mode-btn" data-mode="flota">Flota / Empresa</button>
+            </div>
+            <div class="doc-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-summary">Copiar ficha</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="print-summary">Imprimir / PDF</button>
+            </div>
+          </div>
+          <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+
+            
+            <div class="meter-meta">
+              <span class="meter-label" id="meter-label">Pulso y caudal de referencia</span>
+              <strong class="meter-readout" id="meter-readout">3.8 BAR · 88%</strong>
+            </div>
+            <svg class="scope-svg" viewBox="0 0 400 96" role="img" aria-label="Indicador de banco de pruebas">
+              <line x1="0" y1="48" x2="400" y2="48" class="scope-axis" />
+              <polyline id="scope-trace" class="scope-trace" points="0,48 400,48" />
+              <line id="scope-needle" class="scope-needle needle" x1="20" y1="6" x2="20" y2="90" />
+            </svg>
+            <div class="gauge meter-bar-track" aria-hidden="true">
+              <span class="gauge-fill meter-bar-fill" id="gauge-fill"></span>
+            </div>
+          </div>
+
+          <div class="bench-tabs" id="bench-tabs" role="tablist" aria-label="Áreas del banco"></div>
+          <div id="bench-panel" class="bench-services"></div>
+          <noscript><p>Para ver el banco active JavaScript, o escriba al 981 135 138.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light compare block" id="comparativa">
+      <div class="container wrap reveal">
+        <h2>Cambiar piezas a ciegas vs. Diagnóstico en laboratorio</h2>
+        <div class="compare-grid">
+          <article class="compare-card compare-blind">
+            <span class="compare-tag">Sin medición</span>
+            <h3>Cambiar piezas a ciegas</h3>
+            <ul>
+              <li>El repuesto se elige por suposición.</li>
+              <li>Si la causa era otra, el síntoma sigue.</li>
+              <li>Cada cambio suma costo sin una lectura.</li>
+            </ul>
+          </article>
+          <article class="compare-card compare-lab">
+            <span class="compare-tag">Con banco y escáner</span>
+            <h3>Diagnóstico en laboratorio</h3>
+            <ul>
+              <li><span class="check" aria-hidden="true">✓</span> El banco mide el componente fuera de duda.</li>
+              <li><span class="check" aria-hidden="true">✓</span> Se limpia o se cambia solo lo que está fuera de rango.</li>
+              <li><span class="check" aria-hidden="true">✓</span> La orden queda respaldada por la prueba.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark services block" id="servicios">
+      <div class="container wrap reveal">
+        <h2>Nuestros Servicios</h2>
+        <p class="section-lead">Cinco líneas en la sede de Chincha Alta.</p>
+        <div class="line-grid">
+          <a class="line-card" data-wa="Hola, quiero información sobre GPS vehicular." href="https://wa.me/51981135138" target="_blank" rel="noopener noreferrer">
+            <h3>GPS Vehicular</h3>
+            <p>Monitoreo de flota las 24 horas. Más de 6000 unidades, con respaldo del MTC y la SUTRAN.</p>
+          </a>
+          <a class="line-card" data-wa="Hola, quiero información sobre la boutique de accesorios automotriz." href="https://wa.me/51981135138" target="_blank" rel="noopener noreferrer">
+            <h3>Boutique de accesorios automotriz</h3>
+            <p>Accesorios de instalación en taller, elegidos para el vehículo que entra a la sede.</p>
+          </a>
+          <a class="line-card" data-wa="Hola, quiero información sobre cerrajería electrónica." href="https://wa.me/51981135138" target="_blank" rel="noopener noreferrer">
+            <h3>Cerrajería Electrónica</h3>
+            <p>Llaves, chips y cerraduras programadas con equipo de cerrajería vehicular.</p>
+          </a>
+          <a class="line-card" href="#banco">
+            <h3>Laboratorio vehicular</h3>
+            <p>Banco de inyección, diagnóstico eléctrico, bobinas y tablero electrónico.</p>
+          </a>
+          <a class="line-card" data-wa="Hola, quiero información sobre autopartes eléctricas y electrónicas." href="https://wa.me/51981135138" target="_blank" rel="noopener noreferrer">
+            <h3>Autopartes eléctricas y electrónicas</h3>
+            <p>Sensores, bobinas, bombas y repuestos de encendido en el mismo local.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light payments block" aria-labelledby="pagos-titulo">
+      <div class="container wrap reveal">
+        <h2 id="pagos-titulo">Medios de pago</h2>
+        <ul class="pay-list">
+          <li>Efectivo</li>
+          <li>Transferencia</li>
+          <li>Yape</li>
+          <li>Plin</li>
+          <li>Tarjeta de débito y crédito</li>
+        </ul>
+      </div>
+    </section>
+
+
+
+    <section class="section section-dark media-slot" id="evidencia">
+      <div class="container wrap reveal">
+        <div class="bench-head">
+          <div>
+            <p class="eyebrow">Evidencia de sede</p>
+            <h2>Registro fotográfico del laboratorio</h2>
+          </div>
+          <span class="tag">Espacio reservado · Reemplazar por fotos reales</span>
+        </div>
+        <div class="media-grid">
+          <figure class="photo-slot">
+            <div class="slot-box">
+              <span>FOTO 01 · BANCO DE INYECTORES</span>
+              <small>Colocar en assets/banco-inyectores.jpg (16:10)</small>
+            </div>
+            <figcaption>Pruebas de caudal, pulverización y estanqueidad.</figcaption>
+          </figure>
+          <figure class="photo-slot">
+            <div class="slot-box">
+              <span>FOTO 02 · ESCÁNER Y RAMALES</span>
+              <small>Colocar en assets/diagnostico-obd.jpg (16:10)</small>
+            </div>
+            <figcaption>Lectura de señales, caídas de tensión y módulos.</figcaption>
+          </figure>
+          <figure class="photo-slot">
+            <div class="slot-box">
+              <span>FOTO 03 · TABLERO EN BANCO</span>
+              <small>Colocar en assets/tablero-banco.jpg (16:10)</small>
+            </div>
+            <figcaption>Revisión de alimentación, testigos y comunicación.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacto">
+    <div class="container wrap footer-grid">
+      <div>
+        <p class="footer-name">Electrónica Automotriz Rojas</p>
+        <p><a href="https://rojasgps.com" target="_blank" rel="noopener noreferrer">rojasgps.com</a></p>
+        <p class="note">Propuesta de diseño para validación (datos de demostración).</p>
+      </div>
+      <address>
+        Av. San Ildefonso N° 194<br>
+        Chincha Alta, Chincha, Ica, Perú
+      </address>
+      <div class="footer-contact">
+        <p><a href="tel:+51981135138">981 135 138</a></p>
+        <p><a href="tel:+51981264833">981 264 833</a></p>
+        <p><a href="mailto:informes@rojasgps.com">informes@rojasgps.com</a></p>
+        <p>Lun–Sáb 8:00 AM–6:00 PM</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
